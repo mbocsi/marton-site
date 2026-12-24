@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import {
 	Card,
 	CardHeader,
@@ -9,15 +8,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "./lib/utils";
 
-const projects = [
-	{
-		title: "Home IoT Sensor and Controls Platform",
-		description:
-			"A distributed system for real-time sensor data and controls using an MCP server, message queues, and embedded devices.",
-		tech: ["Go", "C", "TCP", "ESP32", "Raspberry Pi", "Grafana"],
-		date: "Summer 2025",
-		status: "In Progress",
-	},
+type Project = {
+	title: string;
+	description: string;
+	tech: string[];
+	date: string;
+	status?: string;
+	link?: string;
+};
+
+const projects: Project[] = [
 	{
 		title: "Genimix",
 		description:
@@ -38,6 +38,43 @@ const projects = [
 		link: "https://genimix.dev",
 	},
 	{
+		title: "CareerBridge AI",
+		description:
+			"A job board and career development platform that uses AI services for OCR, translations, and recommendation tasks.",
+		tech: [
+			"TypeScript",
+			"Python",
+			"Next.js",
+			"Flask",
+			"Docker Compose",
+			"PostgreSQL",
+		],
+		date: "Summer 2024",
+		link: "https://github.com/JIHONGKING/Ideation-Frontend",
+	},
+	{
+		title: "Vyltix",
+		description:
+			"A web platform for event ticket distribution and store for complimentary event purchases (Merch, VIP, etc.).",
+		tech: [
+			"Go",
+			"TypeScript",
+			"React-router",
+			"Docker Compose",
+			"PostgreSQL",
+			"Figma",
+		],
+		date: "Fall 2024",
+	},
+	{
+		title: "Steam Market Stats",
+		description:
+			"A web application that displays market statistics for items listed on the Steam community market.",
+		tech: ["TypeScript", "Next.js", "Prisma", "MySQL", "Web scraping"],
+		date: "Spring 2024",
+		link: "https://github.com/mbocsi/steam-market-stats",
+	},
+	{
 		title: "Magmattic",
 		description:
 			"Senior design project: A hand-held induction magnetometer for detecting the magnetic field of volcanic rocks.",
@@ -54,35 +91,11 @@ const projects = [
 		link: "https://github.com/mbocsi/magmattic",
 	},
 	{
-		title: "Vyltix",
+		title: "Home IoT Sensor and Controls Platform",
 		description:
-			"A web platform for event ticket distribution and store for complimentary event purchases (Merch, VIP, etc.).",
-		tech: [
-			"Go",
-			"TypeScript",
-			"React-router",
-			"Docker Compose",
-			"PostgreSQL",
-			"Figma",
-		],
-		date: "Fall 2024",
-		status: "In Progress",
-		link: "",
-	},
-	{
-		title: "CareerBridge AI",
-		description:
-			"A job board and career development platform that uses AI services for OCR, translations, and recommendation tasks.",
-		tech: [
-			"TypeScript",
-			"Python",
-			"Next.js",
-			"Flask",
-			"Docker Compose",
-			"PostgreSQL",
-		],
-		date: "Summer 2024",
-		link: "https://github.com/JIHONGKING/Ideation-Frontend",
+			"A distributed system for real-time sensor data and controls using an MCP server, message queues, and embedded devices.",
+		tech: ["Go", "C", "TCP", "ESP32", "Raspberry Pi", "Grafana"],
+		date: "Summer 2025",
 	},
 	{
 		title: "File-based Router",
@@ -91,22 +104,6 @@ const projects = [
 		tech: ["Go", "HTTP server"],
 		date: "Spring 2024",
 		link: "https://github.com/mbocsi/file-based-router",
-	},
-	{
-		title: "Steam Market Stats",
-		description:
-			"A web application that displays market statistics for items listed on the Steam community market.",
-		tech: ["TypeScript", "Next.js", "Prisma", "MySQL", "Web scraping"],
-		date: "Spring 2024",
-		link: "https://github.com/mbocsi/steam-market-stats",
-	},
-	{
-		title: "Spotify Autoplaylist",
-		description:
-			"A python package for creating and updating personalized Spotify playlists.",
-		tech: ["Python", "Pytest", "setuptools", "Spotify API"],
-		date: "Winter 2022",
-		link: "https://github.com/mbocsi/Spotify-Autoplaylist-App",
 	},
 	// Add more projects here
 ];
@@ -165,26 +162,19 @@ export function Projects() {
 							</CardContent>
 						</div>
 
-						<CardFooter>
-							<Button
-								asChild
-								variant="outline"
-								className="w-full"
-								disabled={!project.link}
-							>
-								<Link
-									to={project.link!}
-									target={
-										project.link?.startsWith("http")
-											? "_blank"
-											: undefined
-									}
-									rel="noopener noreferrer"
-								>
-									View Project
-								</Link>
-							</Button>
-						</CardFooter>
+						{project.link && (
+							<CardFooter>
+								<Button asChild variant="outline" className="w-full">
+									<a
+										href={project.link}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										View Project
+									</a>
+								</Button>
+							</CardFooter>
+						)}
 					</Card>
 				))}
 			</div>
