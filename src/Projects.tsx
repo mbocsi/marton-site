@@ -19,15 +19,6 @@ type Project = {
 
 const projects: Project[] = [
 	{
-		title: "PartyRock at AWS",
-		description:
-			"Free, hands-on AI lessons for students. I've worked on the classroom modules from the start, from research and testing with students to delivering the Amazon Future Engineer modules.",
-		tech: ["TypeScript", "React", "AWS CDK", "AWS Lambda", "PostgreSQL"],
-		date: "Nov 2025 - Present",
-		status: "Live",
-		link: "https://partyrock.aws/explore-ai",
-	},
-	{
 		title: "Genimix",
 		description:
 			"An AI image generation platform for developers. Offers API access to multiple image models, automatic storage, and CDN delivery.",
