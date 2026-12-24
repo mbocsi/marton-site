@@ -43,8 +43,7 @@ export function About() {
 							interface down to the APIs and data behind it.
 							These days that often means products built around
 							LLMs, plus the infrastructure that keeps them
-							running: AWS CDK, deployment pipelines and
-							monitoring. I like owning a feature end to end and
+							running. I like owning a feature end to end and
 							keeping it simple enough that it stays easy to
 							change.
 						</p>

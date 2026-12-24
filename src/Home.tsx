@@ -37,8 +37,7 @@ function App() {
 						</a>
 						, which offers free, hands-on AI education for students
 						13 and up. I mostly build for the web, and that often
-						reaches into LLM features, infrastructure with AWS CDK,
-						pipelines and monitoring.
+						reaches into LLM features and infrastructure.
 					</p>
 					<p>
 						Feel free to contact me about anything at{" "}
