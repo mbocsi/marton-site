@@ -1,5 +1,18 @@
 import { Card, CardContent, CardHeader } from "./components/ui/card";
 
+function ExtLink({ href, children }: { href: string; children: string }) {
+	return (
+		<a
+			href={href}
+			className="hover:opacity-80 transition text-primary"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			{children}
+		</a>
+	);
+}
+
 export function About() {
 	return (
 		<div className="">
@@ -13,104 +26,57 @@ export function About() {
 					</CardHeader>
 					<CardContent className="space-y-4">
 						<p className="text-base leading-relaxed text-muted-foreground">
-							Hi! I'm Marton—a backend systems engineer who values
-							performance, elegant infrastructure, and building
-							systems with minimal technical debt. I recently
-							graduated from the{" "}
-							<a
-								href="https://www.wisc.edu/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
+							Hi! I'm Marton, a software engineer at AWS, where I
+							work on{" "}
+							<ExtLink href="https://partyrock.aws/explore-ai">
+								PartyRock
+							</ExtLink>
+							. I graduated from the{" "}
+							<ExtLink href="https://www.wisc.edu/">
 								University of Wisconsin-Madison
-							</a>{" "}
+							</ExtLink>{" "}
 							with degrees in Computer Engineering and Computer
 							Science, along with a certificate in Physics.
 						</p>
 						<p className="text-base leading-relaxed text-muted-foreground">
-							I love building software that scales—whether that's
-							API service platforms, distributed data pipelines,
-							or home IoT applications. I'm especially drawn to
-							backend architecture: making systems observable,
-							resilient, and efficient from the ground up.
+							Most of what I build is for the web, from the
+							interface down to the APIs and data behind it.
+							These days that often means products built around
+							LLMs, plus the infrastructure that keeps them
+							running. I like owning a feature end to end and
+							keeping it simple enough that it stays easy to
+							change.
 						</p>
 						<p className="text-base leading-relaxed text-muted-foreground">
-							My primary tools are{" "}
-							<a
-								href="https://www.typescriptlang.org/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
+							My main tools are{" "}
+							<ExtLink href="https://www.typescriptlang.org/">
 								TypeScript
-							</a>
-							,{" "}
-							<a
-								href="https://go.dev/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Go
-							</a>
-							, and{" "}
-							<a
-								href="https://www.python.org/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
+							</ExtLink>{" "}
+							and <ExtLink href="https://react.dev/">React</ExtLink>
+							, with <ExtLink href="https://go.dev/">Go</ExtLink>{" "}
+							and{" "}
+							<ExtLink href="https://www.python.org/">
 								Python
-							</a>
-							. I've shipped fullstack systems with{" "}
-							<a
-								href="https://workers.cloudflare.com/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
+							</ExtLink>{" "}
+							when the job calls for them. I've shipped on{" "}
+							<ExtLink href="https://aws.amazon.com/cdk/">
+								AWS CDK
+							</ExtLink>
+							,{" "}
+							<ExtLink href="https://workers.cloudflare.com/">
 								Cloudflare Workers
-							</a>
-							,{" "}
-							<a
-								href="https://www.cloudflare.com/developer-platform/products/r2/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								R2
-							</a>
-							,{" "}
-							<a
-								href="https://developers.cloudflare.com/d1/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								D1
-							</a>
-							, and{" "}
-							<a
-								href="https://www.docker.com/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
+							</ExtLink>{" "}
+							and{" "}
+							<ExtLink href="https://www.docker.com/">
 								Docker
-							</a>
-							. I'm also comfortable working closer to the
-							wire—whether that means low level networking or
-							integrating with hardware like servers, Raspberry
-							Pis, and microcontrollers.
+							</ExtLink>
+							.
 						</p>
 						<p className="text-base leading-relaxed text-muted-foreground">
-							Beyond code, I've contributed to student CubeSat
-							missions, developed IoT tools for sensor analytics,
-							and enjoyed the challenge of getting hardware and
-							software to cooperate. I'm fascinated by the
-							intersection of embedded systems and high-level
-							infrastructure.
+							I also have a soft spot for hardware. I've
+							contributed to student CubeSat missions and built
+							IoT tools for sensor data, and I still enjoy getting
+							hardware and software to cooperate.
 						</p>
 						<p className="text-base leading-relaxed text-muted-foreground">
 							When I'm not coding, you'll probably find me deep in
@@ -118,14 +84,9 @@ export function About() {
 							geeking out over Formula 1 strategy, or curating my
 							ever-evolving K-pop playlist. I also love to travel:
 							Check out my{" "}
-							<a
-								href="https://www.instagram.com/martonbocsi/"
-								className="hover:opacity-80 transition text-primary"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
+							<ExtLink href="https://www.instagram.com/martonbocsi/">
 								Instagram
-							</a>{" "}
+							</ExtLink>{" "}
 							profile for photos from my travels.
 						</p>
 						<p className="text-base leading-relaxed text-muted-foreground">
